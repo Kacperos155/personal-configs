@@ -67,5 +67,16 @@ return {
       end,
       desc = "Set up Markdown related keymaps",
     })
+
+    -- Start `git commit` without preview
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "gitcommit",
+      callback = function()
+        if vim.bo.buftype ~= "nofile" then
+          RM.buf_disable()
+        end
+      end,
+      desc = "Disable Markdown preview for non-scratch gitcommit buffers",
+    })
   end,
 }
