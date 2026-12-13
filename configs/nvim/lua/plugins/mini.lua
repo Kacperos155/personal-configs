@@ -65,6 +65,10 @@ return {
         Pick.builtin.grep_live()
       end, { desc = "Find via live [g]rep" })
 
+      vim.keymap.set("n", "<leader>f<leader>", function()
+        Pick.builtin.resume()
+      end, { desc = "Resume last picker" })
+
       -- Helper for <leader>fs keymaps.
       local function pick_plain_grep(pattern)
         local picker_name = string.format('Grep = "%s"', pattern)
