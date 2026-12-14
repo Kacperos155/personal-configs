@@ -51,12 +51,28 @@ return {
     local Conform = require("conform")
     Conform.setup(opts)
 
+    local function format_with_notification(target_str)
+      local started_at = vim.uv.hrtime()
+
+      Conform.format(nil, function(err, did_edit)
+        if not err then
+          local elapsed_ms = (vim.uv.hrtime() - started_at) / 1e6
+          if did_edit then
+            vim.notify(("[Conform]: %s was formatted. (%.0f ms)"):format(target_str, elapsed_ms))
+          else
+            vim.notify(("[Conform]: %s was not changed! (%.0f ms)"):format(target_str, elapsed_ms))
+          end
+        end
+      end)
+    end
+
     vim.keymap.set("n", "<leader>F", function()
-      Conform.format()
+      format_with_notification("Whole buffer")
     end, { desc = "[F]ormat whole buffer" })
 
+    -- NOTE: In blockwise Visual mode, Conform falls back to formatting the whole buffer.
     vim.keymap.set("x", "<leader>F", function()
-      Conform.format()
+      format_with_notification("Selection")
     end, { desc = "[F]ormat selected text" })
   end,
 }
