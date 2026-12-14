@@ -24,6 +24,15 @@ return {
     },
 
     formatters = {
+      djlint = {
+        inherit = "djlint",
+        append_args = {
+          -- Use 2^31 to keep djLint from wrapping inline CSS in style attributes.
+          "--max-attribute-length=2147483648",
+          -- Workaround: Treat <a> as custom HTML to always split it to a new line.
+          "--custom-html=a",
+        },
+      },
       rumdl = {
         inherit = "rumdl",
         append_args = {
