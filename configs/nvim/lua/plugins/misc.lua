@@ -24,6 +24,7 @@ return {
     ft = { "css", "html" },
 
     opts = {
+      filetypes = { "css", "html" },
       options = {
         parsers = {
           names = { enable = false },
