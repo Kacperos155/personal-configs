@@ -27,6 +27,8 @@ return {
       filetypes = { "css", "html" },
       options = {
         parsers = {
+          css = true,
+          hex = { aarrggbb = false, no_hash = false },
           names = { enable = false },
         },
       },
