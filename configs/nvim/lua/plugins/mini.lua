@@ -41,6 +41,7 @@ return {
     "nvim-mini/mini.pairs",
     event = "InsertEnter",
     opts = {},
+    enabled = false,
   },
   {
     -- Interactive picker with support for custom sources.
