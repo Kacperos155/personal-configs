@@ -78,9 +78,9 @@ return {
         Pick.builtin.resume()
       end, { desc = "Resume last picker" })
 
-      -- Helper for <leader>fs keymaps.
+      -- Helper for <leader>fs and <leader>fw keymaps.
       local function pick_plain_grep(pattern)
-        local picker_name = string.format('Grep = "%s"', pattern)
+        local picker_name = string.format('Plain grep = "%s"', pattern)
 
         Pick.builtin.grep(
           { pattern = pattern, method = "plain" },
@@ -88,10 +88,10 @@ return {
         )
       end
 
-      vim.keymap.set("n", "<leader>fs", function()
+      vim.keymap.set("n", "<leader>fw", function()
         -- Get current <word> under the cursor, see: `:h <cword>`
         pick_plain_grep(vim.fn.expand("<cword>"))
-      end, { desc = "Find current [s]election/word" })
+      end, { desc = "Find [w]ord under cursor" })
 
       vim.keymap.set("x", "<leader>fs", function()
         -- Get current visual selection.

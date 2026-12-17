@@ -25,7 +25,7 @@ return {
         { "<leader>fb", icon = { icon = "󰱼 ", color = "green" }, desc = "Find [b]uffer" },
         { "<leader>ff", icon = { icon = "󰱼 ", color = "green" }, desc = "Find [f]iles" },
         { "<leader>fg", icon = { icon = "󱎸 ", color = "green" }, desc = "Find via live [g]rep" },
-        { "<leader>fs", icon = { icon = "󱎸 ", color = "green" }, desc = "Find current [s]election/word" },
+        { "<leader>fw", icon = { icon = "󱎸 ", color = "green" }, desc = "Find [w]ord under cursor" },
         { "<leader>fs", icon = { icon = "󱎸 ", color = "green" }, desc = "Find current [s]election", mode = "x" },
       { "<leader>o", group = "[O]pen", icon = { icon = "󱥫 ", color = "blue" } },
         { "<leader>oa", icon = { icon = "󰊕", color = "blue" }, desc = "Open [a]erial / symbols floating window" },
