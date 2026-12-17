@@ -90,21 +90,37 @@ return {
         end
       end
 
+      -- Helper for <leader>fS and <leader>fW keymaps.
+      local function pick_plain_grep_with_edit(initial_input)
+        vim.ui.input({ prompt = "(mini.pick) Plain grep: ", default = initial_input }, pick_plain_grep)
+      end
+
       vim.keymap.set("n", "<leader>fw", function()
         -- Get current <word> under the cursor, see: `:h <cword>`
         pick_plain_grep(vim.fn.expand("<cword>"))
       end, { desc = "Find [w]ord under cursor" })
 
-      vim.keymap.set("x", "<leader>fs", function()
+      vim.keymap.set("n", "<leader>fW", function()
+        pick_plain_grep_with_edit(vim.fn.expand("<cword>"))
+      end, { desc = "Find [W]ord under cursor (with edit)" })
+
+      -- Truncate selection to only the first line.
+      -- Ripgrep (and fallbacks) search within individual lines by default.
+      local function get_first_line_from_selection()
         -- Get current visual selection.
         local selection_lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), {
           type = vim.fn.mode(),
         })
+        return selection_lines[1]
+      end
 
-        -- Truncate selection to only the first line.
-        -- Ripgrep (and fallbacks) search within individual lines by default.
-        pick_plain_grep(selection_lines[1])
+      vim.keymap.set("x", "<leader>fs", function()
+        pick_plain_grep(get_first_line_from_selection())
       end, { desc = "Find current [s]election" })
+
+      vim.keymap.set("x", "<leader>fS", function()
+        pick_plain_grep_with_edit(get_first_line_from_selection())
+      end, { desc = "Find current [S]election (with edit)" })
     end,
   },
   {
