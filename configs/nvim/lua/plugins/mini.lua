@@ -79,13 +79,15 @@ return {
       end, { desc = "Resume last picker" })
 
       -- Helper for <leader>fs and <leader>fw keymaps.
-      local function pick_plain_grep(pattern)
-        local picker_name = string.format('Plain grep = "%s"', pattern)
+      local function pick_plain_grep(input)
+        if input ~= nil and input ~= "" then
+          local picker_name = string.format('Plain grep = "%s"', input)
 
-        Pick.builtin.grep(
-          { pattern = pattern, method = "plain" },
-          { source = { name = picker_name } }
-        )
+          Pick.builtin.grep(
+            { pattern = input, method = "plain" },
+            { source = { name = picker_name } }
+          )
+        end
       end
 
       vim.keymap.set("n", "<leader>fw", function()
