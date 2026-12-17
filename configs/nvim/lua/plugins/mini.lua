@@ -48,7 +48,15 @@ return {
     -- https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-pick.md
     "nvim-mini/mini.pick",
     event = "UIEnter",
-    opts = {},
+    opts = {
+      mappings = {
+        -- Unmap choose in split keys.
+        choose_in_split   = '',
+        choose_in_tabpage = '',
+        choose_in_vsplit  = '',
+        choose_marked     = '<C-CR>',
+      },
+    },
 
     config = function(_, opts)
       local Pick = require("mini.pick")
