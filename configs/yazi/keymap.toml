@@ -10,12 +10,17 @@ on   = "<End>"
 run  = "arrow bot"
 desc = "Go to bottom"
 
-# Useful when Yazi is not already running in PowerShell
-[[mgr.prepend_keymap]]
-on   = "!"
+# Windows Terminal split panes
+[[mgr.append_keymap]]
+on   = ["!", "s"]
 for  = "windows"
-run  = 'shell "pwsh.exe" --block'
-desc = "Open PowerShell here"
+run  = 'shell """wt --window 0 split-pane --startingDirectory . --horizontal"""'
+desc = "Create horizontal Windows Terminal split"
+[[mgr.append_keymap]]
+on   = ["!", "v"]
+for  = "windows"
+run  = 'shell """wt --window 0 split-pane --startingDirectory . --vertical"""'
+desc = "Create vertical Windows Terminal split"
 
 # Quick navigation using jump-to-char plugin.
 [[mgr.prepend_keymap]]
