@@ -33,3 +33,12 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   pattern = { "lgrep", "lgrepadd", "lvimgrep", "lvimgrepadd" },
   command = "lwindow",
 })
+
+-- Configure terminal mode.
+vim.api.nvim_create_autocmd("TermOpen", {
+  desc = "Disable mini.cursorword in terminal buffers",
+  callback = function()
+    -- This plugin can underline text being inserted in apps like Codex CLI.
+    vim.b.minicursorword_disable = true
+  end,
+})
