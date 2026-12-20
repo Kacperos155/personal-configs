@@ -11,6 +11,11 @@ return {
       return width >= 80
     end
 
+    -- Condition for detecting terminal buffers.
+    local function is_terminal_buffer()
+      return vim.bo.buftype == "terminal"
+    end
+
     -- Icons for filenames.
     local filename_symbols = {
       -- https://www.nerdfonts.com/cheat-sheet
@@ -32,6 +37,16 @@ return {
       path = 0, -- Show only the filename.
       shorting_target = 20, -- Number of characters reserved for other statusline elements.
       symbols = filename_symbols,
+      cond = function()
+        return not is_terminal_buffer()
+      end,
+    }
+
+    -- Show title of terminal emulator.
+    local terminal_title = {
+      "b:term_title",
+      icon = "",
+      cond = is_terminal_buffer,
     }
 
     -- Show whether diff mode is enabled for given window.
@@ -141,7 +156,7 @@ return {
       },
       winbar = {
         lualine_a = { diffmode_status },
-        lualine_b = { filename_winbar },
+        lualine_b = { filename_winbar, terminal_title },
         lualine_c = {},
         lualine_x = {},
         lualine_y = {},
@@ -149,7 +164,7 @@ return {
       },
       inactive_winbar = {
         lualine_a = { diffmode_status },
-        lualine_b = { filename_winbar },
+        lualine_b = { filename_winbar, terminal_title },
         lualine_c = {},
         lualine_x = {},
         lualine_y = {},
