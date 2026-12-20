@@ -25,11 +25,6 @@ vim.keymap.set({ "n"      }, "<leader>Y", [["+y$]], { desc = "[Y]ank line from t
 vim.keymap.set({ "n", "x" }, "<leader>p", [["+p]],  { desc = "[P]aste from the system clipboard (after cursor)" })
 vim.keymap.set({ "n", "x" }, "<leader>P", [["+P]],  { desc = "[P]aste from the system clipboard (before cursor)" })
 
--- Move whole lines with <ALT> + <Up/Down>
-vim.keymap.set({ "n", "i" }, "<A-Up>",     "<cmd>move -2<CR>",  { desc = "Move line up" })
-vim.keymap.set({ "n", "i" }, "<A-Down>",   "<cmd>move +1<CR>",  { desc = "Move line down" })
-vim.keymap.set("x",          "<A-Up>",     ":move '<-2<CR>gv",  { desc = "Move line up" })
-vim.keymap.set("x",          "<A-Down>",   ":move '>+1<CR>gv",  { desc = "Move line down" })
 -- Move whole lines with <CTRL> + <ALT> + <Up/Down>
 vim.keymap.set({ "n", "i" }, "<C-A-Up>",   "<cmd>move -2<CR>",  { desc = "Move line up" })
 vim.keymap.set({ "n", "i" }, "<C-A-Down>", "<cmd>move +1<CR>",  { desc = "Move line down" })
