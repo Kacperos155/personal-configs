@@ -1,5 +1,6 @@
 # Common settings for global/system git config
 [core]
+    autocrlf = false
     editor = nvim -n
 [diff]
     wsErrorHighlight = all
