@@ -7,6 +7,7 @@ if (-not (Test-Path $nvimConfigDir)) {
 }
 
 $configFiles = @(
+    "after",
     "lsp",
     "lua",
     "init.lua"
