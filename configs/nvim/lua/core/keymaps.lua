@@ -10,6 +10,14 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 -- Use double <Esc> to exit terminal mode.
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>")
 
+-- Use <ALT> + Arrow keys to leave terminal mode and switch to an adjacent window.
+-- stylua: ignore start
+vim.keymap.set("t", "<A-Up>",    "<C-\\><C-n><C-w><Up>")
+vim.keymap.set("t", "<A-Left>",  "<C-\\><C-n><C-w><Left>")
+vim.keymap.set("t", "<A-Right>", "<C-\\><C-n><C-w><Right>")
+vim.keymap.set("t", "<A-Down>",  "<C-\\><C-n><C-w><Down>")
+-- stylua: ignore end
+
 -- Save file on <Ctrl-S>.
 vim.keymap.set({ "n", "v", "i" }, "<C-S>", "<cmd>write<CR>", { desc = "Save file" })
 
